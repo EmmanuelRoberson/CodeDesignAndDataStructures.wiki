@@ -39,165 +39,133 @@
 
 ## II. Design
 
-
-//////////////////          start         ///////////////////
-
 1. _System Architecture_
-    - [PDF for System Architecture](https://docs.google.com/document/d/1Utc1zORUhSX1zouGaKUPsxOg0LqMRpPufqmQtbe534Y)
+
+| nodeType<Type<Type>> 
+|:-----------
+| + info: Type
+| + nextLink: nodeType<Type<Type>>
+
+|listITerator<Type<Type>>
+|:------------
+|+ listIterator()
+|+ listIterator(nodeType<Type<Type>>*)
+|+ operator * (): Type
+|+ operator ++ (): listIterator<Type<Type>>
+|+ operator == (const listIterator<Type<Type>>&) const: bool
+|+ operator != (const listIterator<Type<Type>>&) const: bool
+|- current: nodeType<Type<Type>>
+
+| linkedListBase<Type<Type>> 
+|:-----------
+| + operator = (const linkedListBase<Type<Type>>&): const linkedListBase<Type<Type>>&
+| + initializeList(): void
+| + isEmptyList() const: bool
+| + print() const: void
+| + length() const: int 
+| + destroyList(): void
+| + front() const: Type
+| + back() const: Type
+| + search(const Type&) = 0: bool
+| + insertFirst(const Type&) = 0: void
+| + insertLast(const Type&) = 0: void
+| + deleteNode(const Type&) = 0: void
+| + begin(): linkedListIterator<Type<Type>>
+| + end(): linkedListIterator<Type<Type>>
+| + linkedListType()
+| + linkedListType(const linkedListType<Type<Type>>&: void
+| + ~linkedListType()
+| - copyList(const linkedListType<Type<Type>>&): void
+| # count: int
+| # first: nodeType<Type<Type>>*
+| # last: nodeType<Type<Type>>*
+
+|linkedListExtended<T<Type>>
+|:------------
+| + search(const T&) const override: bool
+| + insertFirst(const T&) override: void
+| + insertLast(const T&) override: void
+| + deleteNode(const T&) override: void
 
 2. _User Interface GIF_
 
-    -  ![User Interface](https://media.giphy.com/media/2t9pwmW2l3fCrnbyXm/giphy.gif)
+- N/A
 
-
-3. _Object Information_
+1. _Object Information_
      - Class
-        -  **Name**: Hero
-            -  Description: Data for a Hero instance
+        -  **Name**: nodeType<Type<Type>>
+            -  Description: Nodes that compose the linked list
             - Base Class: N/A 
             - **Attributes**:
-                - Name: mHealth
-                    - Description: Represents the health of the Hero
-                    - Type: int
-                    - Range of Acceptable Values: Any integer value
-                - Name: mAtk
-                    - Description: Represents the damage done by the Hero
-                    - Type: int
-                    - Range of Acceptable Values: Any integer value
-                - Name: mNumBlast
-                    - Description: Represents number of times mAtk can be increased by (22 to 33)
-                    - Type: int
-                    - Range of Acceptable Values: Any integer value
-                - Name: mNumSlice
-                    - Description: Represents number of times mAtk can be increased by (2 - 150)
-                    - Type: int
-                    - Range of Acceptable Values: Any integer value
-                - Name: mName
-                    - Description: Represents the name of the Hero
-                    - Type: string
-                    - Range of Acceptable Values: Any amount of characters(except space)
-                - Name: status
-                    - Description: Represents a 'dead' or 'alive' status of the hero
-                    - Type: string
-                    - Range of Acceptable Values: any amount of characters
-                - Name: mIsAlive
-                    - Description: Represents a true or false value based on whether mHealth is 0 or not
-                    - Type: bool
-                    - Range of Acceptable Values: true or false
+                - Name: info
+                    - Description: Holds the data in the node
+                    - Type: Type
+                    - Range of Acceptable Values: Any Type value
+                - Name: nextLink
+                    - Description: Pointer to a nodeType<Type<Type>
+                    - Type: nodeType<Type<Type>>*
+                    - Range of Acceptable Values: Any nodeType<Type<Type>> 
             - **Operations**:
-                - Prototype: Hero();
-                    - Description: Default constructor
-                    - Pre-Conditions: N/A
-                    - Post-Conditions:
-                        - mHealth is assigned 750
-                        - mAtk is assigned 60
-                        - mNumBlast is assigned 3;
-                        - mNumSlice is assigned 2;
-                        - mIsAlive is assigned true
-                        - mStatus is assigned "Alive";
-                    - Visibility: Public
-                - ProtoType: Dead();
-                    - Description: Resets all member variables in Hero instance
-                    - Pre-Contidion: Hero instance is created
-                    - Post-Condition:
-                        - mHealth is assigned 0
-                        - mAtk is assigned 0
-                        - mNumBlast is assigned 0
-                        - mNumSlice is assigned 0
-                        - mIsAlive is assigned false
-                        - mStatus is assigned "Dead"
-                    - Visibility: Public
-                - Prototype: Fight(Hero&);
-                    - Description: Decreases the argument Hero's mHealth by mAtk
-                    - Pre-Condition: Two Hero instances are created
-                    - Post-Condition: argument Hero's mHealth is decreased by by mAtk
-                    - Visibility: Public
-                - Prototype: CanTakeDamage(int)
-                    - Description: Checks to see if the Hero's mHealth is 0, then decreases mHealth by the argument
-                    - Pre-Condition: Hero instance is created
-                    - Post-Condition: mHealth is decreased by the int argument
-                    - Visibility: Public
-                - Prototype: SetName();
-                    - Description: Allows user input to give mName is a value
-                    - Pre-Condition: Hero instance is created
-                    - Post-Condition: mName is assigned tha value that the user input
-                    - Visibility: Public
-                - Prototype: PrintName();
-                    - Description: Prints mName to the console
-                    - Pre-Conditon: mName has a value, and a Hero instance is created
-                    - Post-Conditon: mName is printed to the console
-                - Prototype: DisplayStats();
-                    - Description: Prints mName, mHealth, and status to the console
-                    - Pre-Condition: Hero instance is created, mHealth has a value, mName has a value, and mStatus has a value
-                    - Post-Condition: mName, mHealth, and status are printed to the console
+                - N/A
      - Class
-        - **Name**: Stack
-            - Description: Represents a team of multiple hero instances
+        - **Name**: listIterator<Type<Type>>
+            - Description: An iterator for a linked list
             - Base Class: NA
             - **Attributes**:
-                - Name: mHeroData
-                    - Description: pointer to the beginning a new Hero array of size 4
-                    - Type: Hero*
-                    - Range of Acceptable Values: Any Hero instance
-                - Name: mHDIter
-                    - Description: points to the beginning of mHeroData
-                    - Type: Hero*
-                    - Range of Acceptable Values: Any Hero instance
-                - Name: mAliveHeroes
-                    - Description: Keeps count of the number of alive Heroes in mHeroData
-                    - Type: int
-                    - Range of Acceptable Values: Any integer value
-                - Name: mTotalHeroes
-                    - Description: Keeps track of the total number of Heroes in mHeroData
-                    - Type: int
-                    - Range of Acceptable Values: Any integer value
-                - Name: mAreAlive
-                    - Description: tells if every Hero in mHeroData is alive
-                    - Type: bool
-                    - Range of Acceptable Values: true or false
+                - Name: current
+                    - Description: Points to the current node in a linked list
+                    - Type: nodeType<Type<Type>>*
+                    - Range of Acceptable Values: any node
             - **Operations**:
-                - Prototype: Stack();
-                    - Description: Constructor for a stack instance
+                - Prototype: listIterator()
+                    - Description: Constructor for the listIterator
                     - Pre-Condition: N/A
-                    - Post-Condition:
-                        - mHDIter is pointing to the the beginning of mHeroData
-                        - mAreAlive is assigned true
+                    - Post-Condition: curret is set to nullptr
                     - Visibility: Public
-                - Prototype: CanPushHero(Hero&)
-                    - Description: adds Hero& instance to mHeroData
-                    - Pre-Condition: A hero instance is created, stack instance is created
-                    - Post-Condition: mHeroData has a new Hero in the array, mTotalHeroes is incremented, mAliveHeroes is incremented
+                - Prototype: listIterator(nodeType<Type<Type>>)
+                    - Description: Constructor with argument list
+                    - Pre-Condition: N/A
+                    - Post-Condition: Current is set to the argument
                     - Visibility: Public
-                - Prototype: AreDead();
-                    - Description: Checks to see if each hero in mHeroData is dead
-                    - Pre-Condition: mHeroData must consist of at least 1 Hero
-                    - Post-Condition: returns true if all are dead, false if not
+                - Prototype: operator * ()
+                    - Description: Overloaded dereference operator
+                    - Pre-Condition: N/A
+                    - Post-Condition: The current node's data is returned
                     - Visibility: Public
-                - Prototype: CanPop();
-                    - Description: Decremented mAliveHeroes if a new Hero dies
-                    - Pre-Condition: At least 1 hero in mHeroData has to be alive
-                    - Post-Condition: mAliveHeroes will be decremented if a new Hero has died
+                -  Prototype: operator ++ ()
+                    - Description: Overloaded increment operator
+                    - Pre-Condition: N/A
+                    - Post-Condition: Current is moved to the next node in the list
                     - Visibility: Public
-                - Prototype: Top();
-                    - Description: returns the mHeroData index 0
-                    - Pre-Condition: mHeroData must have at least 1 hero
-                    - Post-Condition: mHeroData of index 0 is returned
+                -  Prototype: operator == (const listIterator<Type<Type>>&)
+                    - Description: Overloaded equality operator
+                    - Pre-Condition: N/A
+                    - Post-Condition: A boolean is returned based on if both list's currents are the same
                     - Visibility: Public
-                - Prototype: SortByHealth();
-                    - Description: Sorts each Hero in mHeroData by health from greatest to least
-                    - Pre-Condition: mHeroData must consist of at least 1 Hero
-                    - Post-Condition: The Heroes in mHeroData are sorted by health from greatest to least
+                 -  Prototype: operator != (const listIterator<Type<Type>>&)
+                    - Description: Overloaded inequlity operator
+                    - Pre-Condition: N/A
+                    - Post-Condition: A boolean is returned based on if both list's currents are the same
                     - Visibility: Public
      - Class
-        - **Name**: Arena
-            - Description: Uses two stacks, and cmakes each Hero fight
+        - **Name**: linkedListBase<Type<Type>>
+            - Description: The base class for a linked list
             - Base Class: N/A
             - **Attributes**:
-                - Name: mTeamPicker
-                    - Description: Assigned a random number to pick a team
+                - Name: count
+                    - Description: Keeps track of the number of nodes in the list
+                    - Type: int
+                    - Range Of Acceptable Values: Any integer Value
+                -  Name: first
+                    - Description: Keeps track of the first node in the list
+                    - Type: nodeType<Type<Type>>*
+                    - Range Of Acceptable Values: any nodeType<Type<Type>> 
+                -  Name: count
+                    - Description: Keeps track of the number of nodes in the list
                     - Type: int
                     - Range Of Acceptable Values: Any integer Value
             - **Operations**:
+////////////////////////////////////
                 - Prototype Arena();
                     - Description: Constructor for Arena;
                     - Pre-Condition: N/A
