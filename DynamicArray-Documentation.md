@@ -9,8 +9,8 @@
 
     - **Name**: Dynamic Array
 
-    - **Problem Statement**: 
-    - **Problem Specifications**: 
+    - **Problem Statement**: //TO DO
+    - **Problem Specifications**: //TO DO
 
 2. Input Information
 - N/A
