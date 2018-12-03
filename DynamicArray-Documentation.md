@@ -9,8 +9,8 @@
 
     - **Name**: Dynamic Array
 
-    - **Problem Statement**: //TO DO
-    - **Problem Specifications**: //TO DO
+    - **Problem Statement**: Dynamic Array classes
+    - **Problem Specifications**: Insert, Search, Sort, and Remove Functions
 
 2. Input Information
 - N/A
