@@ -225,10 +225,11 @@ int main()
 	//total be 8, indexes be 4
 
 	int temp = test->GetData(2);
-}
+
 	//expected
 	//data in test wil be sorted from least to greatest
 	test->SortLeastToGreat();
 	//result
 	//data in test is sorted from least to greatest
+}
 ```
