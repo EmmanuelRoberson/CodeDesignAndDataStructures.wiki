@@ -30,7 +30,7 @@
 | + DynamicArray()
 | + InsertLast(type&): void
 | + Delete(Type&): void
-| + Get
+| + GetData(int): Type
 | - data: Type*
 | - filled_indexes: int
 | - total_length: int
@@ -63,7 +63,7 @@
                     - Pre-Condition: N/A
                     - Post-Condition: filled_indexes = 0, total_length = 2, data is pointing to an array of size 2
                     - Visibility: Public
-                - Prototype: Insert(Type&)
+                - Prototype: InsertLast(Type&)
                     - Description: Inserts data into the array
                     - Pre-Condition: A dynamic array is instantiated
                     - Post-Condition: The argument is inserted into the array, filled_indexes increases
@@ -73,6 +73,12 @@
                     - Pre-Condition: A dynamic array is instantiated
                     - Post-Condition: The values matching the argument are deleted from the array
                     - Visibility: Public
+                - Prototype: GetData(int)
+                    - Description: Returns the data from data with the index of the argument
+                    - Pre-Condition: A dynamic array is instantiated
+                    - Post-Condition: The data in the index is returned
+                    - Visibility: Public
+
                                         
 
                                     
