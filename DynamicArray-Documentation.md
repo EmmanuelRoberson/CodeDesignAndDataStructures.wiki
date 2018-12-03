@@ -31,6 +31,7 @@
 | + InsertLast(type&): void
 | + Delete(Type&): void
 | + GetData(int): Type
+| + SortLeastToGreat(): void
 | - data: Type*
 | - filled_indexes: int
 | - total_length: int
@@ -78,6 +79,11 @@
                     - Pre-Condition: A dynamic array is instantiated
                     - Post-Condition: The data in the index is returned
                     - Visibility: Public
+                - Prototype: SortLeastToGreat
+                    - Description: Sorts data from least to greatest
+                    - Pre-Condition: A dynamic array is instantiated
+                    - Post-Condition: The data in data is sorted from least to greatest
+                    - Visibility: Public
 
                                         
 
@@ -100,6 +106,8 @@ public:
 	void Delete(Type&);
 
 	Type GetData(int);
+
+	void SortLeastToGreat();
 
 private:
 
@@ -166,6 +174,23 @@ template<class Type>
 {
 	 return data[index];
 }
+
+template <class Type>
+void DynamicArray<Type>::SortLeastToGreat()
+{
+	for (int i = 0; i < filled_indexes; i++)
+	{
+		for (int j = i; j < filled_indexes; j++)
+		{
+			if (data[i] > data[j])
+			{
+				Type temp = data[i];
+				data[i] = data[j];
+				data[j] = temp;
+			}
+		}
+	}
+}
 ```
 
 **main.cpp**
@@ -201,4 +226,9 @@ int main()
 
 	int temp = test->GetData(2);
 }
+	//expected
+	//data in test wil be sorted from least to greatest
+	test->SortLeastToGreat();
+	//result
+	//data in test is sorted from least to greatest
 ```
